@@ -1,13 +1,12 @@
 import OMAReductions.R_mse_1402023_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1
-import Mathlib
 
--- Credit: @bigdegenenergy
+-- Step mse-1402023.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1: hypothesis H1 of reduction mse-1402023.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1
+-- Credit: @StarExplorerWorldDestroyer
+-- H1 := σ 1 ((2 ^ (1 + 1) - 1) ^ (1 + 1)) % 2 ^ (1 + 2) ≠ 1
 
-namespace OMA.P_mse_1402023_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1
-end OMA.P_mse_1402023_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1
-
+set_option maxHeartbeats 4000000 in
 theorem OMA.solution : OMA.R_mse_1402023_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H1 := by
-  unfold OMA.R_mse_1402023_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H1
-  have e : (2 ^ (1 + 1) - 1) ^ (1 + 1) = 3 ^ 2 := by norm_num
-  rw [e, ArithmeticFunction.sigma_one_apply_prime_pow Nat.prime_three]
-  simp [Finset.sum_range_succ]
+  (try unfold OMA.R_mse_1402023_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H1)
+  first
+    | (decide; done)
+    | (intros; decide; done)
